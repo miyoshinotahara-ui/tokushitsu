@@ -85,20 +85,20 @@
       setTimeout(() => loading.style.display = "none", 600);
     });
 
-    // ★ 毎日 0:00 に強制更新
-    function scheduleMidnightReload() {
+    // ★ 毎時 00分 に強制更新（1時間ごと）
+    function scheduleHourlyReload() {
       const now = new Date();
       const next = new Date();
 
-      next.setHours(24, 0, 0, 0); // 次の0:00
+      next.setMinutes(60, 0, 0); // 次の毎時00分
 
       const diff = next - now; // 残り時間(ミリ秒)
 
       setTimeout(() => {
         reloadSlides();
 
-        // 以後は24時間ごとにリロード
-        setInterval(reloadSlides, 24 * 60 * 60 * 1000);
+        // 以後は1時間ごとにリロード
+        setInterval(reloadSlides, 60 * 60 * 1000);
       }, diff);
     }
 
@@ -107,7 +107,7 @@
       iframe.src = base + "&ts=" + Date.now();
     }
 
-    scheduleMidnightReload();
+    scheduleHourlyReload();
 
     // PWA: Service Worker 登録
     if ("serviceWorker" in navigator) {
